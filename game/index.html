@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>STARWARDEN — Guardian of the Last Light</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #04061a; overflow: hidden;
+    font-family: 'Trebuchet MS', Verdana, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    touch-action: none;
+  }
+  #wrap { position: fixed; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; }
+  /* Touch controls: shown on touch devices and narrow screens only,
+     so the desktop screenshots stay clean. Every keyboard action has
+     a visible twin here: orbit, range, fire and pause. */
+  #touch {
+    display: none;
+    position: fixed; left: 0; right: 0; bottom: 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    pointer-events: none;
+    z-index: 5;
+  }
+  @media (pointer: coarse), (max-width: 700px) {
+    #touch { display: flex; justify-content: space-between; align-items: flex-end; }
+  }
+  .tcluster { display: flex; gap: 8px; pointer-events: auto; }
+  .tbtn {
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 2px solid rgba(95, 242, 255, 0.7);
+    background: rgba(10, 20, 50, 0.55); color: #bff6ff;
+    font-size: 22px; font-weight: 800; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .tbtn:active { background: rgba(95, 242, 255, 0.35); }
+  .tbtn.fire {
+    width: 72px; height: 72px; font-size: 15px;
+    border-color: rgba(255, 215, 106, 0.85); color: #ffe9a8;
+  }
+  .tbtn.pause {
+    position: fixed; top: 12px; right: 12px;
+    width: 44px; height: 44px; font-size: 15px;
+    pointer-events: auto;
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game"></canvas></div>
+<div id="touch">
+  <div class="tcluster">
+    <button class="tbtn" data-touch="orbit:-1" aria-label="Orbit left">&#9664;</button>
+    <button class="tbtn" data-touch="orbit:1" aria-label="Orbit right">&#9654;</button>
+    <button class="tbtn" data-touch="radius:-1" aria-label="Orbit closer">&#9650;</button>
+    <button class="tbtn" data-touch="radius:1" aria-label="Orbit wider">&#9660;</button>
+  </div>
+  <div class="tcluster">
+    <button class="tbtn fire" data-touch="fire" aria-label="Fire">FIRE</button>
+  </div>
+  <button class="tbtn pause" data-touch="pause" aria-label="Pause">II</button>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
